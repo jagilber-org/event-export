@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "files": {
+    "hooks/check-hallucinations.ps1": {
+      "emptyCatches": 1
+    },
+    "hooks/check-prompt-injection.ps1": {
+      "emptyCatches": 1
+    },
+    "hooks/eslint-pre-push.ps1": {
+      "emptyCatches": 1
+    },
+    "scripts/Verify-BranchProtection.ps1": {
+      "emptyCatches": 2
+    }
+  }
+}

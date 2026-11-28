@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EventExport/EventExport.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EventExport.Tests/EventExport.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/performance/">
+    <Project Path="tests/performance/EtlMemoryProbe/EtlMemoryProbe.csproj" />
+  </Folder>
+</Solution>

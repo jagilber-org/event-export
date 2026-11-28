@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "files": {
+    "scripts/New-CleanRoomCopy.ps1": {
+      "lines": 626,
+      "owner": "jagilber-dev"
+    },
+    "tests/powershell/validate-constitution-ci.Tests.ps1": {
+      "lines": 658,
+      "owner": "jagilber-dev"
+    }
+  }
+}
