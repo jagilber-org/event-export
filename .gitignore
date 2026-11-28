@@ -1,0 +1,29 @@
+# Environment and local settings
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.vs/
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build and test output
+artifacts/
+TestResults/
+testResults.xml
+coverage/
+**/bin/
+**/obj/
+.codeql/
+.tool/
+.tool-smoke/
+.venv/
+logs/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db

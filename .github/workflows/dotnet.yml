@@ -1,0 +1,168 @@
+name: .NET
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ contains(fromJSON('["push", "pull_request"]'), github.event_name) && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-pack:
+    name: Build, test, and pack
+    # Runner placement follows repository visibility: the private repository uses the
+    # self-hosted container runner, a public repository always gets a GitHub-hosted one.
+    # A public repository must never select a self-hosted runner, because a fork pull
+    # request would then execute untrusted code on that machine.
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux","container"]') || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
+
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68  # v5; pii-allowlist: immutable commit SHA
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+
+      - name: Restore locked dependencies
+        run: dotnet restore EventExport.slnx --locked-mode
+
+      - name: Build
+        run: dotnet build EventExport.slnx --configuration Release --no-restore
+
+      - name: Test with coverage
+        run: dotnet test tests/EventExport.Tests/EventExport.Tests.csproj --configuration Release --no-build --logger trx --collect:"XPlat Code Coverage" --results-directory TestResults
+
+      - name: Upload Linux coverage
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: event-export-linux-coverage
+          path: TestResults/**/coverage.cobertura.xml
+          if-no-files-found: error
+
+      # The tool sets RollForward=Major so it runs where only a newer runtime is installed
+      # (.NET 8 support ends 2026-11-10). Forcing the latest installed major runtime here
+      # backs that claim with the same suite instead of assuming forward compatibility.
+      - name: Test on latest installed major runtime
+        env:
+          DOTNET_ROLL_FORWARD: LatestMajor
+        run: dotnet test tests/EventExport.Tests/EventExport.Tests.csproj --configuration Release --no-build
+
+      - name: Audit dependencies
+        run: dotnet list EventExport.slnx package --vulnerable --include-transitive
+
+      - name: Pack
+        run: dotnet pack src/EventExport/EventExport.csproj --configuration Release --no-build --output artifacts
+
+      - name: Install package into isolated path
+        shell: bash
+        run: |
+          version=$(dotnet msbuild src/EventExport/EventExport.csproj -getProperty:Version)
+          dotnet tool install --tool-path .tool-smoke --add-source artifacts dotnet-event-export --version "$version"
+
+      - name: Smoke test installed command
+        shell: bash
+        run: |
+          version=$(dotnet msbuild src/EventExport/EventExport.csproj -getProperty:Version)
+          test "$(./.tool-smoke/dotnet-event-export --version)" = "$version"
+          ./.tool-smoke/dotnet-event-export --help | grep -F 'evtx-input'
+          DOTNET_ROLL_FORWARD=LatestMajor ./.tool-smoke/dotnet-event-export --version | grep -Fx "$version"
+
+      # dotnet pack sweeps everything in the publish directory into the package, so a stale
+      # local bin/ can ship renamed or obsolete assemblies. Assert the packaged surface exactly.
+      - name: Verify package contents
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $packages = @(Get-ChildItem artifacts -Filter '*.nupkg')
+          if ($packages.Count -ne 1) { throw "Expected exactly one package, found $($packages.Count)." }
+          $zip = [IO.Compression.ZipFile]::OpenRead($packages[0].FullName)
+          try {
+            $entries = $zip.Entries.FullName
+            $read = { param($name) $reader = [IO.StreamReader]::new($zip.GetEntry($name).Open()); try { $reader.ReadToEnd() } finally { $reader.Dispose() } }
+            foreach ($required in 'PACKAGE.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md', 'tools/net8.0/any/EventExport.dll', 'tools/net8.0/any/DotnetToolSettings.xml') {
+              if ($entries -notcontains $required) { throw "Package is missing $required." }
+            }
+            $foreign = @($entries | Where-Object { $_ -like 'tools/*' -and ($_ -split '/')[-1] -match '^(?!EventExport\.)[^/]+\.(deps\.json|runtimeconfig\.json|exe)$' })
+            if ($foreign.Count -gt 0) { throw "Package contains another application's entry files: $($foreign -join ', ')" }
+            if ((& $read 'tools/net8.0/any/DotnetToolSettings.xml') -notmatch 'Name="dotnet-event-export" EntryPoint="EventExport\.dll"') { throw 'Unexpected tool entry point.' }
+            $runtimeConfig = (& $read 'tools/net8.0/any/EventExport.runtimeconfig.json') | ConvertFrom-Json
+            if ($runtimeConfig.runtimeOptions.rollForward -ne 'Major') { throw 'Packaged runtimeconfig does not roll forward to newer major runtimes.' }
+            Write-Output "Verified $($packages[0].Name): $($entries.Count) entries."
+          } finally { $zip.Dispose() }
+
+      - name: Upload package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: event-export-package
+          path: artifacts/*.nupkg
+          if-no-files-found: error
+
+  macos-eventpipe:
+    name: macOS EventPipe integration
+    if: ${{ vars.ENABLE_HOSTED_CI == 'true' }}
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
+
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68  # v5; pii-allowlist: immutable commit SHA
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+
+      - name: Restore locked dependencies
+        run: dotnet restore EventExport.slnx --locked-mode
+
+      - name: Build
+        run: dotnet build EventExport.slnx --configuration Release --no-restore
+
+      - name: Test EventPipe path
+        run: dotnet test tests/EventExport.Tests/EventExport.Tests.csproj --configuration Release --no-build --filter FullyQualifiedName~EventPipeIntegrationTests
+
+  windows-etl-integration:
+    name: Windows ETL and EVTX integration
+    if: ${{ vars.ENABLE_HOSTED_CI == 'true' }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
+
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68  # v5; pii-allowlist: immutable commit SHA
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+
+      - name: Restore locked dependencies
+        run: dotnet restore EventExport.slnx --locked-mode
+
+      - name: Build
+        run: dotnet build EventExport.slnx --configuration Release --no-restore
+
+      - name: Test with Windows coverage
+        run: dotnet test tests/EventExport.Tests/EventExport.Tests.csproj --configuration Release --no-build --collect:"XPlat Code Coverage" --results-directory TestResults
+
+      - name: Check Windows coverage baseline
+        shell: pwsh
+        run: ./eng/Assert-Coverage.ps1 -ResultsDirectory TestResults -MinimumLinePercent 85 -MinimumBranchPercent 73
+
+      - name: Upload Windows coverage
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: event-export-windows-coverage
+          path: TestResults/**/coverage.cobertura.xml
+          if-no-files-found: error

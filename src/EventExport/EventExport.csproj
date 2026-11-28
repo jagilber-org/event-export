@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Run on the newest installed runtime when .NET 8 is absent (.NET 8 support ends 2026-11-10).
+         CI runs the test suite and the installed tool on the latest installed major runtime to back this. -->
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>dotnet-event-export</ToolCommandName>
+    <PackageId>dotnet-event-export</PackageId>
+    <Title>EventExport</Title>
+    <Version>0.8.0</Version>
+    <Authors>jagilber-dev</Authors>
+    <Description>Offline, read-only, output-bounded export of decoded events from EventPipe .nettrace, ETW .etl, and Windows Event Log .evtx files.</Description>
+    <PackageTags>dotnet-tool;event-export;diagnostics;eventpipe;nettrace;etw;etl;evtx;eventlog;trace</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 jagilber</Copyright> <!-- env-leak-allowlist: legal owner name, matches LICENSE -->
+    <!-- PACKAGE.md is user-only content with absolute links; the repository README's relative links do not resolve in a package feed. -->
+    <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/jagilber-org/event-export</PackageProjectUrl>
+    <PackageReleaseNotes>https://github.com/jagilber-org/event-export/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/jagilber-org/event-export</RepositoryUrl>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)..\..\artifacts</PackageOutputPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Not referenced by EventExport source. A grouped Dependabot update promoted this TraceEvent
+         transitive dependency (which TraceEvent 3.2.8 floors at 0.2.510501) to a direct reference to lift it.
+         Remove when TraceEvent's own dependency reaches this version. -->
+    <PackageReference Include="Microsoft.Diagnostics.NETCore.Client" Version="0.2.750501" />
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.2.8" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="10.0.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="PACKAGE.md" Pack="true" PackagePath="/" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="EventExport.Tests" />
+  </ItemGroup>
+
+</Project>
