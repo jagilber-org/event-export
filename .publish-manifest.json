@@ -1,215 +1,215 @@
 {
-  "schemaVersion": 1,
-  "contentHash": "10b58acbce5c137338e719ff67dc74017469aa8686caf8d8171c919e1cb8fc3c",
+  "piiScanPassed": true,
   "tag": null,
+  "internalReferenceScanPassed": true,
+  "schemaVersion": 1,
+  "fileCount": 50,
+  "sourceRepo": "event-export",
+  "sourceRepoSlug": "jagilber-dev/event-export",
   "files": [
     {
-      "path": ".gitattributes",
-      "sha256": "1df84947e0d933c53fe759123bcf4074fcb674edacd7d3d6de0958311c1e7d4b"
+      "sha256": "1df84947e0d933c53fe759123bcf4074fcb674edacd7d3d6de0958311c1e7d4b",
+      "path": ".gitattributes"
     },
     {
-      "path": ".github/workflows/dotnet.yml",
-      "sha256": "2ab82b5646c11945d7f6bf8f6c14a81a1314dae4e4cac5e8ab983b1e6b8fa180"
+      "sha256": "2ab82b5646c11945d7f6bf8f6c14a81a1314dae4e4cac5e8ab983b1e6b8fa180",
+      "path": ".github/workflows/dotnet.yml"
     },
     {
-      "path": ".gitignore",
-      "sha256": "842a32f7afb110ab58cb8d4792b0bc8006e90fa36aa4f11bc14b9fa0d4ab0746"
+      "sha256": "842a32f7afb110ab58cb8d4792b0bc8006e90fa36aa4f11bc14b9fa0d4ab0746",
+      "path": ".gitignore"
     },
     {
-      "path": ".publish-exclude.example",
-      "sha256": "e35c1cc23b5f8a3764568e2ae328238183695fa12edd32fe68c5f7875c70f6ee"
+      "sha256": "e35c1cc23b5f8a3764568e2ae328238183695fa12edd32fe68c5f7875c70f6ee",
+      "path": ".publish-exclude.example"
     },
     {
-      "path": "CHANGELOG.md",
-      "sha256": "740114e1787486fa3ada39067872efc81b98a3c71653cf0cf6ab5ca398b3dde7"
+      "sha256": "5e591989ce1b0d03f781e575e3353c81774ada81f9ab89c4df5ea4f761de2a21",
+      "path": "CHANGELOG.md"
     },
     {
-      "path": "CODE_OF_CONDUCT.md",
-      "sha256": "4e121b3a8cf8631b711753320e76c317540cc2b2e38fe1e582074a88465f3de8"
+      "sha256": "4e121b3a8cf8631b711753320e76c317540cc2b2e38fe1e582074a88465f3de8",
+      "path": "CODE_OF_CONDUCT.md"
     },
     {
-      "path": "CONTRIBUTING.md",
-      "sha256": "8b7b54856f298e5ede6bf4e47ae149ebaa4395324e93adc3550f431d812033e4"
+      "sha256": "8b7b54856f298e5ede6bf4e47ae149ebaa4395324e93adc3550f431d812033e4",
+      "path": "CONTRIBUTING.md"
     },
     {
-      "path": "docs/architecture.md",
-      "sha256": "cf50a451b7b7f4631be918f8e64643b66e1c23868572fe94ff09c6adfc4439bd"
+      "sha256": "cf50a451b7b7f4631be918f8e64643b66e1c23868572fe94ff09c6adfc4439bd",
+      "path": "docs/architecture.md"
     },
     {
-      "path": "eng/Assert-Coverage.ps1",
-      "sha256": "ee85e09a5f90b71721cdcca952d3ff7190f3c94bedb3fb49a5bc170c43d3be66"
+      "sha256": "ee85e09a5f90b71721cdcca952d3ff7190f3c94bedb3fb49a5bc170c43d3be66",
+      "path": "eng/Assert-Coverage.ps1"
     },
     {
-      "path": "EventExport.slnx",
-      "sha256": "0fece5de29d53df85d8d80c74e23b94d267997b1453f9f9f5f88e40588991e98"
+      "sha256": "0fece5de29d53df85d8d80c74e23b94d267997b1453f9f9f5f88e40588991e98",
+      "path": "EventExport.slnx"
     },
     {
-      "path": "global.json",
-      "sha256": "bfb5581062103fac98d38bf5733ff8e1b35eff55bb9e2141a6a651b11cf46e49"
+      "sha256": "bfb5581062103fac98d38bf5733ff8e1b35eff55bb9e2141a6a651b11cf46e49",
+      "path": "global.json"
     },
     {
-      "path": "LICENSE",
-      "sha256": "0afe12623904fe94c7fe1e28d44f00cd26f4d490d7387696f1297d4ad2dcf102"
+      "sha256": "0afe12623904fe94c7fe1e28d44f00cd26f4d490d7387696f1297d4ad2dcf102",
+      "path": "LICENSE"
     },
     {
-      "path": "README.md",
-      "sha256": "bf5ecbe602b703a0fe7147704b1eaa264694e14f904f56e5a136aeeba811f7c0"
+      "sha256": "bf5ecbe602b703a0fe7147704b1eaa264694e14f904f56e5a136aeeba811f7c0",
+      "path": "README.md"
     },
     {
-      "path": "SECURITY.md",
-      "sha256": "3110fd0bee7476061f7a66400962f40198ff6025f2333c70cc31d20521474d2e"
+      "sha256": "3110fd0bee7476061f7a66400962f40198ff6025f2333c70cc31d20521474d2e",
+      "path": "SECURITY.md"
     },
     {
-      "path": "source-design-baseline.json",
-      "sha256": "10513b0dc934d7821850bc8484367ae261c5b699d8939c6a3ed11ad67022daec"
+      "sha256": "10513b0dc934d7821850bc8484367ae261c5b699d8939c6a3ed11ad67022daec",
+      "path": "source-design-baseline.json"
     },
     {
-      "path": "source-structure-baseline.json",
-      "sha256": "70f24e19c892d5997c461bfda7dd5b7cb7579e6ffc354b6a4654adda2af35177"
+      "sha256": "70f24e19c892d5997c461bfda7dd5b7cb7579e6ffc354b6a4654adda2af35177",
+      "path": "source-structure-baseline.json"
     },
     {
-      "path": "src/EventExport/EventExport.csproj",
-      "sha256": "f3a97594b520980cd604b660f0c7efcbb9a670a77edd92b8e54134cabdc0e46b"
+      "sha256": "f3a97594b520980cd604b660f0c7efcbb9a670a77edd92b8e54134cabdc0e46b",
+      "path": "src/EventExport/EventExport.csproj"
     },
     {
-      "path": "src/EventExport/EvtxReader.cs",
-      "sha256": "2b05aaa230522eaf22c17b54bb1464a31b3c4514fc7135c3c357db3603982639"
+      "sha256": "2b05aaa230522eaf22c17b54bb1464a31b3c4514fc7135c3c357db3603982639",
+      "path": "src/EventExport/EvtxReader.cs"
     },
     {
-      "path": "src/EventExport/EvtxSystemFields.cs",
-      "sha256": "4d44ac8dfcb5f39e0cb25031ec7114ccb3dc2772bd413f373229a3d8df991a08"
+      "sha256": "4d44ac8dfcb5f39e0cb25031ec7114ccb3dc2772bd413f373229a3d8df991a08",
+      "path": "src/EventExport/EvtxSystemFields.cs"
     },
     {
-      "path": "src/EventExport/ModuleMap.cs",
-      "sha256": "f9b6f93d789b17cb74f57a6e96a0731f5bb1d836f566f8d4968e7ec2e362dbd3"
+      "sha256": "f9b6f93d789b17cb74f57a6e96a0731f5bb1d836f566f8d4968e7ec2e362dbd3",
+      "path": "src/EventExport/ModuleMap.cs"
     },
     {
-      "path": "src/EventExport/ModuleProjection.cs",
-      "sha256": "25afbbb1bba0e96b27c550ce0814ff1e65f167006a576ceefe3e9deff91f9bd5"
+      "sha256": "25afbbb1bba0e96b27c550ce0814ff1e65f167006a576ceefe3e9deff91f9bd5",
+      "path": "src/EventExport/ModuleProjection.cs"
     },
     {
-      "path": "src/EventExport/Options.cs",
-      "sha256": "96aa7d3229d63a1d353e2a7510388ae5903310c4081fff2f9f4c9d5462d1c25e"
+      "sha256": "96aa7d3229d63a1d353e2a7510388ae5903310c4081fff2f9f4c9d5462d1c25e",
+      "path": "src/EventExport/Options.cs"
     },
     {
-      "path": "src/EventExport/OutputTarget.cs",
-      "sha256": "27f342d35be4c8f952f3ddbb020194576a1ed4808143f33a06a98bf4399e28f6"
+      "sha256": "27f342d35be4c8f952f3ddbb020194576a1ed4808143f33a06a98bf4399e28f6",
+      "path": "src/EventExport/OutputTarget.cs"
     },
     {
-      "path": "src/EventExport/PACKAGE.md",
-      "sha256": "05bc131ef09da2ebf05c3d201fab63f55d1a31f5e030dbc7168c210ae0e663b0"
+      "sha256": "05bc131ef09da2ebf05c3d201fab63f55d1a31f5e030dbc7168c210ae0e663b0",
+      "path": "src/EventExport/PACKAGE.md"
     },
     {
-      "path": "src/EventExport/packages.lock.json",
-      "sha256": "74c2c72877dcd1546a14e90cce3dc001f8ccc635a0a0a784cd0a6aab4ee10dd3"
+      "sha256": "74c2c72877dcd1546a14e90cce3dc001f8ccc635a0a0a784cd0a6aab4ee10dd3",
+      "path": "src/EventExport/packages.lock.json"
     },
     {
-      "path": "src/EventExport/PayloadFieldStats.cs",
-      "sha256": "9359de70ca77e67d5177d304f91a4e2394a5d983be44b12544bdc9509ce053c3"
+      "sha256": "9359de70ca77e67d5177d304f91a4e2394a5d983be44b12544bdc9509ce053c3",
+      "path": "src/EventExport/PayloadFieldStats.cs"
     },
     {
-      "path": "src/EventExport/Program.cs",
-      "sha256": "f4b7632bf822e32c8b61b960d0bb2f2470466e2eb711e4a2b3a5292bfc8f1ee2"
+      "sha256": "f4b7632bf822e32c8b61b960d0bb2f2470466e2eb711e4a2b3a5292bfc8f1ee2",
+      "path": "src/EventExport/Program.cs"
     },
     {
-      "path": "src/EventExport/RecordFormatting.cs",
-      "sha256": "93f64a8a513a20f027d6bca2c1ee05d6ac29bb75d7cb9501480ecea0e3c3dbdc"
+      "sha256": "93f64a8a513a20f027d6bca2c1ee05d6ac29bb75d7cb9501480ecea0e3c3dbdc",
+      "path": "src/EventExport/RecordFormatting.cs"
     },
     {
-      "path": "src/EventExport/RecordNormalization.cs",
-      "sha256": "f9c8dbc0df60a072e558f2685bf65e84b42bfc691377e613860eb0891141ec44"
+      "sha256": "f9c8dbc0df60a072e558f2685bf65e84b42bfc691377e613860eb0891141ec44",
+      "path": "src/EventExport/RecordNormalization.cs"
     },
     {
-      "path": "src/EventExport/RecordPipeline.cs",
-      "sha256": "8d7598d9825b9b52f5fe7881247fcfbb91af586d41356ef24579d87a5ba0ead8"
+      "sha256": "8d7598d9825b9b52f5fe7881247fcfbb91af586d41356ef24579d87a5ba0ead8",
+      "path": "src/EventExport/RecordPipeline.cs"
     },
     {
-      "path": "src/EventExport/TraceRecordReader.cs",
-      "sha256": "b3e1404b0da4f22bc681dcc8f7492f56f3576f327a05b24b313c802cfeb0cf65"
+      "sha256": "b3e1404b0da4f22bc681dcc8f7492f56f3576f327a05b24b313c802cfeb0cf65",
+      "path": "src/EventExport/TraceRecordReader.cs"
     },
     {
-      "path": "tests/EventExport.Tests/ContainsFilterTests.cs",
-      "sha256": "1c9d02aee383e5e63424e45a009bbff4151060569de87c1819ecd298a49944ec"
+      "sha256": "1c9d02aee383e5e63424e45a009bbff4151060569de87c1819ecd298a49944ec",
+      "path": "tests/EventExport.Tests/ContainsFilterTests.cs"
     },
     {
-      "path": "tests/EventExport.Tests/EtlIntegrationTests.cs",
-      "sha256": "1f528fe056bd5c34f85dff06d74eda08087b2ed72ec79ed47d31e03ee766e0a4"
+      "sha256": "1f528fe056bd5c34f85dff06d74eda08087b2ed72ec79ed47d31e03ee766e0a4",
+      "path": "tests/EventExport.Tests/EtlIntegrationTests.cs"
     },
     {
-      "path": "tests/EventExport.Tests/EventExport.Tests.csproj",
-      "sha256": "0ecc92276b846a29c2aa3e2ea2360c9b50374df8788f29dd876785209612351c"
+      "sha256": "0ecc92276b846a29c2aa3e2ea2360c9b50374df8788f29dd876785209612351c",
+      "path": "tests/EventExport.Tests/EventExport.Tests.csproj"
     },
     {
-      "path": "tests/EventExport.Tests/EventPipeIntegrationTests.cs",
-      "sha256": "087558438f8dfce0f70381f1ebdb12a5f93d2f5df2478303ba0d33bac75c40b6"
+      "sha256": "087558438f8dfce0f70381f1ebdb12a5f93d2f5df2478303ba0d33bac75c40b6",
+      "path": "tests/EventExport.Tests/EventPipeIntegrationTests.cs"
     },
     {
-      "path": "tests/EventExport.Tests/EvtxIntegrationTests.cs",
-      "sha256": "aa7c6d6fdeb9c0a330abb05d0d2c7149afdb4fd2c5a1d00f400948a4b67c9f17"
+      "sha256": "ce9a5a13f1291fc6c50485634b34ed107c5827a4aa133dcca13f142e007fa64f",
+      "path": "tests/EventExport.Tests/EvtxIntegrationTests.cs"
     },
     {
-      "path": "tests/EventExport.Tests/EvtxSystemFieldsTests.cs",
-      "sha256": "915aeda5de251e1afd943a4e2e2b3574ea0757f0d8924103aa582fc4da75754d"
+      "sha256": "915aeda5de251e1afd943a4e2e2b3574ea0757f0d8924103aa582fc4da75754d",
+      "path": "tests/EventExport.Tests/EvtxSystemFieldsTests.cs"
     },
     {
-      "path": "tests/EventExport.Tests/ModuleMapTests.cs",
-      "sha256": "d3f87588300ed57132238bc66563bd20ca956c5fa2e2228f06101793c9266847"
+      "sha256": "d3f87588300ed57132238bc66563bd20ca956c5fa2e2228f06101793c9266847",
+      "path": "tests/EventExport.Tests/ModuleMapTests.cs"
     },
     {
-      "path": "tests/EventExport.Tests/NormalizationTests.cs",
-      "sha256": "3496e1bdb95aa855ebd2b2de339d86d91d2f321992634215793db82357d3c273"
+      "sha256": "3496e1bdb95aa855ebd2b2de339d86d91d2f321992634215793db82357d3c273",
+      "path": "tests/EventExport.Tests/NormalizationTests.cs"
     },
     {
-      "path": "tests/EventExport.Tests/OptionsTests.cs",
-      "sha256": "9b198676fc3a23dcc6753fe110b4ecdfc56628c6af6df5cdfd52c684a95f9c28"
+      "sha256": "9b198676fc3a23dcc6753fe110b4ecdfc56628c6af6df5cdfd52c684a95f9c28",
+      "path": "tests/EventExport.Tests/OptionsTests.cs"
     },
     {
-      "path": "tests/EventExport.Tests/packages.lock.json",
-      "sha256": "fab61d16814adcc75e28849136370d9b49aab390142c501b19cf0f1bde1d929a"
+      "sha256": "fab61d16814adcc75e28849136370d9b49aab390142c501b19cf0f1bde1d929a",
+      "path": "tests/EventExport.Tests/packages.lock.json"
     },
     {
-      "path": "tests/EventExport.Tests/PayloadColumnTests.cs",
-      "sha256": "9f6882b1ffbb2121dfa581a4761e46fb32a7375def904e5cace5a26580d776c4"
+      "sha256": "9f6882b1ffbb2121dfa581a4761e46fb32a7375def904e5cace5a26580d776c4",
+      "path": "tests/EventExport.Tests/PayloadColumnTests.cs"
     },
     {
-      "path": "tests/EventExport.Tests/PayloadFieldsTests.cs",
-      "sha256": "25ba71419a151c1eddb1f269a3475e61f8b1ed795f434031862a43ff21f50205"
+      "sha256": "25ba71419a151c1eddb1f269a3475e61f8b1ed795f434031862a43ff21f50205",
+      "path": "tests/EventExport.Tests/PayloadFieldsTests.cs"
     },
     {
-      "path": "tests/EventExport.Tests/WindowsFactAttribute.cs",
-      "sha256": "5faed40fde9029d62364f84ff6e5abb66cc861a6d4be47ec6fca33cee873f790"
+      "sha256": "5faed40fde9029d62364f84ff6e5abb66cc861a6d4be47ec6fca33cee873f790",
+      "path": "tests/EventExport.Tests/WindowsFactAttribute.cs"
     },
     {
-      "path": "tests/performance/EtlMemoryProbe/EtlMemoryProbe.csproj",
-      "sha256": "9841e5706783b367f15175aa3576733e8b216b9c03f7a0dce458a3f1558b28f7"
+      "sha256": "9841e5706783b367f15175aa3576733e8b216b9c03f7a0dce458a3f1558b28f7",
+      "path": "tests/performance/EtlMemoryProbe/EtlMemoryProbe.csproj"
     },
     {
-      "path": "tests/performance/EtlMemoryProbe/packages.lock.json",
-      "sha256": "e1e272aaf24a8750d1442a0921f226163018a58b8a5fd0752db9f4256d12de9a"
+      "sha256": "e1e272aaf24a8750d1442a0921f226163018a58b8a5fd0752db9f4256d12de9a",
+      "path": "tests/performance/EtlMemoryProbe/packages.lock.json"
     },
     {
-      "path": "tests/performance/EtlMemoryProbe/Program.cs",
-      "sha256": "1b21892aa7772734738c28ba0431b047ed975fac469c969f864bfc7774c63c3b"
+      "sha256": "1b21892aa7772734738c28ba0431b047ed975fac469c969f864bfc7774c63c3b",
+      "path": "tests/performance/EtlMemoryProbe/Program.cs"
     },
     {
-      "path": "tests/shell/assert-scan-coverage.sh",
-      "sha256": "e33895e0c3c492301a1e4b7365d10d78e4943fef7b4c36c420b8667fe25874ff"
+      "sha256": "e33895e0c3c492301a1e4b7365d10d78e4943fef7b4c36c420b8667fe25874ff",
+      "path": "tests/shell/assert-scan-coverage.sh"
     },
     {
-      "path": "tests/shell/ggshield-with-retry.sh",
-      "sha256": "b9d44d553ed721e0e2a092c585ae1517bba75379416263a4bfd8f71c5d7a97c6"
+      "sha256": "b9d44d553ed721e0e2a092c585ae1517bba75379416263a4bfd8f71c5d7a97c6",
+      "path": "tests/shell/ggshield-with-retry.sh"
     },
     {
-      "path": "THIRD-PARTY-NOTICES.md",
-      "sha256": "d7b31e53a0edb86791047fd4f9d877a6a84624df05d41d1b0aebe8fc31acea3f"
+      "sha256": "d7b31e53a0edb86791047fd4f9d877a6a84624df05d41d1b0aebe8fc31acea3f",
+      "path": "THIRD-PARTY-NOTICES.md"
     }
   ],
-  "internalReferenceScanPassed": true,
-  "piiScanPassed": true,
   "forbiddenArtifactCheck": "passed",
-  "preparedAt": "2026-11-28T15:09:12.5712151Z",
   "secretScanPassed": true,
-  "sourceRepoSlug": "jagilber-dev/event-export",
-  "sourceRepo": "event-export",
-  "fileCount": 50
+  "preparedAt": "2026-11-28T15:23:40.0778476Z",
+  "contentHash": "eb56188206976f08abce6061fd1d3f17c213facd980635491a07ccb0e287425b"
 }

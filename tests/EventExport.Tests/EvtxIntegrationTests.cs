@@ -154,7 +154,13 @@ public sealed class EvtxIntegrationTests
                     "--payload-column", "task", "--output", csv]));
             Assert.Contains("threadId,processorNumber,activityId", File.ReadLines(csv).First());
             Assert.EndsWith(",payload_level,payload_task", File.ReadLines(csv).First());
-            Assert.EndsWith($",{sourceRecord.Level.Value},{sourceRecord.Task}", File.ReadLines(csv).Skip(1).First());
+            // The record is compared at the end of the file, not on its first physical line: a
+            // rendered message can contain line breaks, which CSV keeps inside one quoted field,
+            // so the trailing payload columns sit on the record's last line. --max-events 1
+            // guarantees the file holds exactly one record after the header.
+            Assert.EndsWith(
+                $",{sourceRecord.Level.Value},{sourceRecord.Task}",
+                File.ReadAllText(csv).TrimEnd('\r', '\n'));
 
             var summary = Path.Combine(directory, "summary.txt");
             Assert.Equal(0, EventExport.Run(
