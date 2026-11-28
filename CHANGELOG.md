@@ -35,6 +35,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and the proje
 
 ### Fixed
 
+- The EVTX integration test compared only the first physical line of a CSV record, so it failed whenever the sampled Application-log event had a multi-line rendered message (CSV keeps the line breaks inside one quoted field). It now compares the end of the single-record file. Found by the first Windows CI run on the public mirror; the product output was correct.
 - `--contains` now matches `<`, `>`, `&`, `'`, `+`, backtick, and non-ASCII characters inside payload values. It previously searched the default-escaped JSON (`<…`), so on a 17,821-record Application log `--contains '<Event'` matched 0 records even though every `eventXml` contains it. Emitted JSON escaping is unchanged.
 - Corrected documentation that disagreed with the tool:
   - JSON Lines property names are PascalCase, not the CSV's camelCase.
